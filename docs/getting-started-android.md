@@ -30,7 +30,7 @@ These requirements are for building Sting itself from source, not for an ordinar
 - JDK 17
 - Android SDK 36 / build-tools 36.0.0
 - Android NDK `28.2.13676358`
-- Zig 0.16.0
+- Zig 0.17.1
 - Gradle 9.5.0
 
 ## Build the shared Solid bundle

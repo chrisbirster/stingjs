@@ -33,7 +33,7 @@ The standalone smoke may still be run explicitly while it remains inexpensive to
 bash runtime/prototypes/quickjs-ng/run-host.sh
 ```
 
-Requires Zig `0.16.0`, Node/npm, Git, CMake, and a host C toolchain. The build lives outside the repository under `${STING_RUNTIME_CACHE:-$TMPDIR/stingjs-runtime}`.
+Requires Zig `0.17.1`, Node/npm, Git, CMake, and a host C toolchain. The build lives outside the repository under `${STING_RUNTIME_CACHE:-$TMPDIR/stingjs-runtime}`.
 
 ## Maintenance policy
 

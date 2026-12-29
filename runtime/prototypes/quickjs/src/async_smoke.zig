@@ -1,10 +1,6 @@
 const std = @import("std");
 
-const c = @cImport({
-    @cInclude("quickjs.h");
-    @cInclude("stdio.h");
-    @cInclude("string.h");
-});
+const c = @import("host_c.zig");
 
 const async_source = @embedFile("sting-async-native.js");
 const async_semantics_source = @embedFile("sting-async-semantics.js");

@@ -1,10 +1,7 @@
-const c = @cImport({
-    @cInclude("quickjs.h");
-    @cInclude("stdio.h");
-});
+const c = @import("host_c.zig");
 
 // run-host.sh stages the canonical shared benchmark beside this source before
-// invoking Zig. Zig 0.16 intentionally forbids @embedFile paths that escape a
+// invoking Zig. Zig forbids @embedFile paths that escape a
 // module's package root, so this keeps one canonical benchmark source without
 // duplicating it in the repository.
 const benchmark_source = @embedFile("engine-bench.js");

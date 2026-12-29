@@ -1,7 +1,4 @@
-const c = @cImport({
-    @cInclude("sting_hermes_adapter.h");
-    @cInclude("stdio.h");
-});
+const c = @import("host_c.zig");
 
 const benchmark_source = @embedFile("engine-bench.js");
 
