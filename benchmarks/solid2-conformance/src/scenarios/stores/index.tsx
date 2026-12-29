@@ -1,10 +1,10 @@
+import { storePath } from '@solidjs/signals';
 import {
   createProjection,
   createRenderEffect,
   createRoot,
   createStore,
   flush,
-  storePath,
 } from 'solid-js';
 import { StingHost, type HostNode, type StingNativeBridge } from '@stingjs/core';
 import type { ScenarioContext, ScenarioDefinition } from '../../harness/types.js';

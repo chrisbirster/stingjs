@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.2 - 2026-12-29
+
+- Use SolidJS and @solidjs/universal 2.0.6 with @solidjs/vite-plugin 3.0.1 in the examples, benchmarks and generated apps. Existing projects should upgrade SolidJS to ^2.0.6 and update all StingJS packages together.
+- Let Solid dispose only the nodes it mounted. Two independently mounted views can now safely share a native root.
+- Exercise stream retries with a single subscription and import storePath from @solidjs/signals in the conformance suite.
+- Declare the Babel types used by the StyleX tests and update the Android benchmark version metadata.
+
 ## 1.0.0-rc.1 - 2026-10-10
 
 - Establish StingJS as a native application platform for SolidJS 2 with a Sting-owned renderer, event, lifecycle, navigation, styling, and native-module contract.

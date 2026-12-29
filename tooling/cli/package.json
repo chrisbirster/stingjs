@@ -1,6 +1,6 @@
 {
   "name": "@stingjs/cli",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "description": "Developer tooling for StingJS applications.",
   "type": "module",
   "bin": {

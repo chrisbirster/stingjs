@@ -1,6 +1,6 @@
 {
   "name": "@stingjs/solid",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -18,14 +18,14 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@solidjs/universal": "2.0.0-rc.0",
-    "@stingjs/core": "1.0.0-rc.1"
+    "@solidjs/universal": "2.0.6",
+    "@stingjs/core": "1.0.0-rc.2"
   },
   "peerDependencies": {
-    "solid-js": ">=2.0.0-rc.1 <3"
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
-    "solid-js": "2.0.0-rc.1"
+    "solid-js": "2.0.6"
   },
   "repository": {
     "type": "git",
