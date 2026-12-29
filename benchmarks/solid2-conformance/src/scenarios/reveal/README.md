@@ -8,7 +8,7 @@ Own this directory. Export the completed suite as `scenario` from `index.tsx`.
 
 ## Pinned Solid 2 RC surface
 
-The harness pins `solid-js@2.0.0-rc.1`. Its actual `<Reveal>` API is intentionally tested rather than translating React SuspenseList vocabulary:
+The harness pins `solid-js@2.0.6`. Its actual `<Reveal>` API is intentionally tested rather than translating React SuspenseList vocabulary:
 
 - `order="sequential"` — default registration-order frontier reveal.
 - `order="together"` — direct slots remain on fallbacks until every direct slot is minimally ready, then release cohesively.

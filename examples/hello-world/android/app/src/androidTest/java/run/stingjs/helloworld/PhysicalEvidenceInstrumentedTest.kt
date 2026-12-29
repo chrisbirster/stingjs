@@ -170,7 +170,7 @@ class PhysicalEvidenceInstrumentedTest {
             .put("system", "sting")
             .put("engine", BenchmarkActivity.ENGINE_QUICKJS)
             .put("engineVersion", "2026-06-04")
-            .put("frameworkVersion", "StingJS 0.1.0 / Solid 2.0.0-rc.1")
+            .put("frameworkVersion", "StingJS 1.0.0-rc.2 / Solid 2.0.6")
             .put("displayRefreshHz", windowManager.defaultDisplay.refreshRate.toDouble())
     }
 

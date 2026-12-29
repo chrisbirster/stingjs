@@ -386,10 +386,16 @@ export async function testIteratorSemantics(context: ScenarioContext, instrument
 
   const replacement = new ControlledAsyncIterator<string>();
   stream = replacement;
-  setGeneration(value => value + 1);
+  // Reset already retries the failed memo. Also changing generation would
+  // subscribe twice and close this single-use iterator before its first yield.
   resetBoundary?.();
   flush();
   await drainAsync();
+  context.assert(
+    'iterator error: retry opens one live subscription',
+    replacement.nextCalls === 1 && replacement.returnCalls === 0,
+    `next=${replacement.nextCalls}, return=${replacement.returnCalls}`,
+  );
   replacement.push('recovered-stream');
   await drainAsync();
   context.assert('iterator error: retry recovers with replacement stream', hasText(instrumentation.host.root, 'stream:value:recovered-stream'));

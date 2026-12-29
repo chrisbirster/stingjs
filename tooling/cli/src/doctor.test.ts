@@ -9,7 +9,7 @@ function tempProject(): string {
   return mkdtempSync(join(tmpdir(), 'sting-doctor-'));
 }
 
-function writePackage(root: string, solid = '2.0.0-rc.1'): void {
+function writePackage(root: string, solid = '2.0.6'): void {
   writeFileSync(join(root, 'package.json'), JSON.stringify({
     scripts: { build: 'vite build' },
     dependencies: {
@@ -21,7 +21,7 @@ function writePackage(root: string, solid = '2.0.0-rc.1'): void {
 
 test('supportsSolid2 accepts common Solid 2 declarations', () => {
   assert.equal(supportsSolid2('2.0.0-rc.1'), true);
-  assert.equal(supportsSolid2('^2.0.0'), true);
+  assert.equal(supportsSolid2('^2.0.6'), true);
   assert.equal(supportsSolid2('>=2.0.0-rc.1 <3'), true);
   assert.equal(supportsSolid2('workspace:*'), true);
   assert.equal(supportsSolid2('^1.9.0'), false);
