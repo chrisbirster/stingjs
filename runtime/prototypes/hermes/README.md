@@ -42,7 +42,7 @@ Passing this gate still does **not** select Hermes as the production engine or r
 
 ## Run
 
-Requires Zig `0.16.0`, Git, CMake, Python, npm, and a C/C++ toolchain:
+Requires Zig `0.17.1`, Git, CMake, Python, npm, and a C/C++ toolchain:
 
 ```sh
 bash runtime/prototypes/hermes/run-host.sh

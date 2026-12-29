@@ -1,7 +1,4 @@
-const c = @cImport({
-    @cInclude("quickjs.h");
-    @cInclude("stdio.h");
-});
+const c = @import("host_c.zig");
 
 const benchmark_source = @embedFile("engine-bench.js");
 

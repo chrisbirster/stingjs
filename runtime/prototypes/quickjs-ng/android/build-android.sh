@@ -12,8 +12,8 @@ readonly SOURCE_DIR="${CACHE_ROOT}/quickjs-ng-${QUICKJS_NG_TAG}"
 readonly OUTPUT_ROOT="${1:?output jniLibs directory is required}"
 readonly SHARED_NATIVE_DIR="$(cd "${SCRIPT_DIR}/../../quickjs/android/native" && pwd)"
 
-if [[ "$(zig version 2>/dev/null || true)" != "0.16.0" ]]; then
-  echo "error: Zig 0.16.0 is required for the QuickJS-NG Android candidate" >&2
+if [[ "$(zig version 2>/dev/null || true)" != "0.17.1" ]]; then
+  echo "error: Zig 0.17.1 is required for the QuickJS-NG Android candidate" >&2
   exit 1
 fi
 
@@ -54,7 +54,6 @@ case "$(uname -s)" in
 esac
 
 readonly TOOLCHAIN="${NDK_ROOT}/toolchains/llvm/prebuilt/${host_tag}"
-readonly SYSROOT="${TOOLCHAIN}/sysroot"
 readonly CMAKE_TOOLCHAIN="${NDK_ROOT}/build/cmake/android.toolchain.cmake"
 
 mkdir -p "${CACHE_ROOT}" "${OUTPUT_ROOT}"
@@ -120,6 +119,12 @@ build_abi() {
     -e 's/c\.JS_IsJobPending(state.runtime) != 0/c.JS_IsJobPending(state.runtime)/g' \
     "${SHARED_NATIVE_DIR}/runtime.zig" > "${work}/runtime_quickjs_ng.zig"
 
+  # Resolve API-level and architecture-specific libc headers with the NDK.
+  "${cc}" -E -P -x c -I"${SOURCE_DIR}" -I"${SHARED_NATIVE_DIR}" \
+    "${SCRIPT_DIR}/../../shared/quickjs_bindings.h" > "${work}/quickjs_preprocessed.c"
+  zig translate-c -target "${zig_target}" \
+    "${work}/quickjs_preprocessed.c" > "${work}/quickjs_c.zig"
+
   zig build-lib \
     "${work}/runtime_quickjs_ng.zig" \
     -static \
@@ -127,10 +132,6 @@ build_abi() {
     -target "${zig_target}" \
     -OReleaseFast \
     -lc \
-    -I"${SOURCE_DIR}" \
-    -I"${SHARED_NATIVE_DIR}" \
-    -I"${SYSROOT}/usr/include" \
-    -I"${SYSROOT}/usr/include/${triple}" \
     -femit-bin="${work}/libsting_quickjs_ng_zig.a"
 
   sed \

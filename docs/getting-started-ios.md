@@ -13,7 +13,7 @@ These requirements are for building Sting itself from source:
 - macOS with Xcode
 - Node.js 22+
 - npm 12.0.2
-- Zig 0.16.0 for Sting source/runtime builds
+- Zig 0.17.1 for Sting source/runtime builds
 
 ## Run the repository proof
 

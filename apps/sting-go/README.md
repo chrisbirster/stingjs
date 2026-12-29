@@ -107,7 +107,7 @@ The development server is local-network tooling. Simulator/device loopback and L
 
 Sting Go is a development tool, so v1 distinguishes reproducible developer-client artifacts from signed store distribution.
 
-Package the Android developer client on a machine or CI lane with Java 17, Android SDK/NDK, Gradle 9.5, and Zig 0.16.0:
+Package the Android developer client on a machine or CI lane with Java 17, Android SDK/NDK, Gradle 9.5, and Zig 0.17.1:
 
 ```bash
 bash scripts/package-sting-go.sh android release-artifacts/sting-go

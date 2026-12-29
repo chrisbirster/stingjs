@@ -19,8 +19,8 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 1
 fi
 
-if [[ "$(zig version 2>/dev/null || true)" != "0.16.0" ]]; then
-  echo "error: Zig 0.16.0 is required to build the Sting QuickJS iOS runtime from source" >&2
+if [[ "$(zig version 2>/dev/null || true)" != "0.17.1" ]]; then
+  echo "error: Zig 0.17.1 is required to build the Sting QuickJS iOS runtime from source" >&2
   exit 1
 fi
 
@@ -103,15 +103,7 @@ for source in quickjs.c libregexp.c libunicode.c cutils.c dtoa.c; do
 done
 "${LIBTOOL}" -static -o "${WORK}/libquickjs.a" "${objects[@]}"
 
-# Zig 0.16's Aro C translator does not reliably discover Apple's SDK libc
-# headers from a sysroot. Apple clang already owns that SDK contract, so resolve
-# includes and target conditionals there first. Zig then translates ordinary
-# preprocessed C declarations and never has to locate Darwin system headers.
-cat > "${WORK}/quickjs_c.h" <<'EOF'
-#include "quickjs.h"
-#include "sting_quickjs_android.h"
-EOF
-
+# Let the SDK compiler resolve platform headers before Zig translates the ABI.
 "${CC}" \
   -E \
   -P \
@@ -122,10 +114,10 @@ EOF
   -D_GNU_SOURCE \
   -I"${SOURCE_DIR}" \
   -I"${NATIVE_DIR}" \
-  "${WORK}/quickjs_c.h" \
+  "${SCRIPT_DIR}/../../shared/quickjs_bindings.h" \
   > "${WORK}/quickjs_preprocessed.c"
 
-# translate-c dispatches its frontend from the input extension in Zig 0.16.
+# translate-c selects the frontend from the input extension.
 # Keep the already-preprocessed translation unit named as C instead of `.i` so
 # Aro parses the resolved declarations without trying to rediscover SDK headers.
 zig translate-c \
@@ -133,19 +125,7 @@ zig translate-c \
   "${WORK}/quickjs_preprocessed.c" \
   > "${WORK}/quickjs_c.zig"
 
-# Full preprocessing intentionally removes macro definitions. On 64-bit
-# QuickJS, JSValueConst is a macro alias for JSValue, and JS_EVAL_TYPE_GLOBAL is
-# a consumed integer macro. Restore those two names at the generated-binding
-# boundary while leaving all translated declarations and inline APIs untouched.
-printf '\npub const JSValueConst = JSValue;\npub const JS_EVAL_TYPE_GLOBAL: c_int = 0;\n' >> "${WORK}/quickjs_c.zig"
-
-# Keep one canonical runtime implementation. The checked-in runtime still uses
-# @cImport for the existing Android source-build path; this temporary iOS copy
-# replaces only that four-line import block with the generated Zig module.
-{
-  printf 'const c = @import("quickjs_c.zig");\n\n'
-  tail -n +5 "${NATIVE_DIR}/runtime.zig"
-} > "${WORK}/runtime.zig"
+cp "${NATIVE_DIR}/runtime.zig" "${WORK}/runtime.zig"
 
 zig build-lib \
   "${WORK}/runtime.zig" \
