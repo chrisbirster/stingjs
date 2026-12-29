@@ -1,9 +1,4 @@
-const c = @cImport({
-    @cInclude("quickjs.h");
-    @cInclude("stdio.h");
-    @cInclude("string.h");
-    @cInclude("time.h");
-});
+const c = @import("host_c.zig");
 
 const benchmark_source = @embedFile("transport-bench.js");
 

@@ -20,7 +20,7 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
       - uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.5.0'

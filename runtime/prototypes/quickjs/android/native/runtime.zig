@@ -1,7 +1,4 @@
-const c = @cImport({
-    @cInclude("quickjs.h");
-    @cInclude("sting_quickjs_android.h");
-});
+const c = @import("quickjs_c.zig");
 
 extern fn malloc(size: usize) ?*anyopaque;
 extern fn free(ptr: ?*anyopaque) void;
@@ -52,7 +49,7 @@ fn fail(ctx: *c.JSContext, message: [*:0]const u8) c.JSValue {
     return c.JS_ThrowInternalError(ctx, message);
 }
 
-fn readInt32(ctx: *c.JSContext, value: c.JSValueConst) ?i32 {
+fn readInt32(ctx: *c.JSContext, value: c.StingJSValueConst) ?i32 {
     var result: i32 = 0;
     if (c.JS_ToInt32(ctx, &result, value) < 0) return null;
     return result;
@@ -71,9 +68,9 @@ fn bridgeCallFailed(ctx: *c.JSContext) c.JSValue {
 
 fn jsHostCall(
     maybe_ctx: ?*c.JSContext,
-    this_value: c.JSValueConst,
+    this_value: c.StingJSValueConst,
     argc: c_int,
-    argv: [*c]c.JSValueConst,
+    argv: [*c]c.StingJSValueConst,
 ) callconv(.c) c.JSValue {
     _ = this_value;
 
@@ -257,7 +254,7 @@ fn evaluateSource(
         source,
         source_len,
         filename,
-        c.JS_EVAL_TYPE_GLOBAL,
+        c.STING_JS_EVAL_TYPE_GLOBAL,
     );
     defer c.JS_FreeValue(state.context, result);
 

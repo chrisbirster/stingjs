@@ -46,7 +46,7 @@ This proves the portable Sting renderer/event/module semantics can execute under
 
 ## Run
 
-Requires Zig `0.16.0`, Node/npm, `curl`, `make`, a host C toolchain, and `xz`/`tar` support:
+Requires Zig `0.17.1`, Node/npm, `curl`, `make`, a host C toolchain, and `xz`/`tar` support:
 
 ```sh
 bash runtime/prototypes/quickjs/run-host.sh

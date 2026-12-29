@@ -15,7 +15,7 @@ for tool in adb git node npm gradle zig; do
   command -v "${tool}" >/dev/null 2>&1 || fail "${tool} is required"
 done
 
-[[ "$(zig version)" == "0.16.0" ]] || fail "Zig 0.16.0 is required; found $(zig version)"
+[[ "$(zig version)" == "0.17.1" ]] || fail "Zig 0.17.1 is required; found $(zig version)"
 [[ -n "${ANDROID_SDK_ROOT:-}" ]] || fail "ANDROID_SDK_ROOT must point to the Android SDK"
 [[ -d "${ANDROID_SDK_ROOT}/ndk/28.2.13676358" ]] || \
   fail "Android NDK 28.2.13676358 must be installed under ANDROID_SDK_ROOT"

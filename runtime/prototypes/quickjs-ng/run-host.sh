@@ -21,12 +21,12 @@ readonly CONFORMANCE_BUNDLE="${REPO_ROOT}/benchmarks/solid2-conformance/dist/sti
 readonly CONFORMANCE_SEMANTICS="${REPO_ROOT}/runtime/prototypes/shared/conformance_semantics.js"
 
 if ! command -v zig >/dev/null 2>&1; then
-  echo "error: Zig 0.16.0 is required for this prototype" >&2
+  echo "error: Zig 0.17.1 is required for this prototype" >&2
   exit 1
 fi
 
-if [[ "$(zig version)" != "0.16.0" ]]; then
-  echo "error: expected Zig 0.16.0, found $(zig version)" >&2
+if [[ "$(zig version)" != "0.17.1" ]]; then
+  echo "error: expected Zig 0.17.1, found $(zig version)" >&2
   exit 1
 fi
 
@@ -79,6 +79,14 @@ npm run build --workspace @stingjs/example-async-native
 npm run build --workspace @stingjs/solid2-conformance
 
 mkdir -p "${STAGED_SOURCE_DIR}"
+# Translate the host headers once for all staged executables.
+cat > "${STAGED_SOURCE_DIR}/host_c.h" <<'EOF'
+#include "quickjs.h"
+#include "stdio.h"
+#include "string.h"
+EOF
+zig translate-c -lc -I"${SOURCE_DIR}" "${STAGED_SOURCE_DIR}/host_c.h" > "${STAGED_SOURCE_DIR}/host_c.zig"
+
 cp "${PROTOTYPE_DIR}/src/main.zig" "${STAGED_SOURCE_DIR}/main.zig"
 cp "${PROTOTYPE_DIR}/src/sting_smoke.zig" "${STAGED_SOURCE_DIR}/sting_smoke.zig"
 cp "${PROTOTYPE_DIR}/src/async_smoke.zig" "${STAGED_SOURCE_DIR}/async_smoke.zig"

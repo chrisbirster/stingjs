@@ -37,7 +37,7 @@ Local prerequisites:
 - Android SDK with platform/build tools 36;
 - Android NDK `28.2.13676358`;
 - `ANDROID_SDK_ROOT` set;
-- Zig `0.16.0`;
+- Zig `0.17.1`;
 - Gradle available on `PATH` for the Sting Android project;
 - exactly one authorized Android device connected;
 - a clean Git worktree on the exact commit being measured.
