@@ -20,10 +20,12 @@ StingJS is **not** React Native, does not depend on Expo, and is not a WebView w
 
 ## Create an application
 
-The public StingJS 1.0 package train is designed around this workflow:
+The 1.0.0-rc.2 app template uses SolidJS 2.0.6 and the Solid Vite plugin 3.0.1. Use the matching release candidate when installing the SDK and CLI. Check [GitHub Releases](https://github.com/chrisbirster/stingjs/releases) for builds and native host artifacts.
+
+Once the release candidate is available on npm, create a project with the pinned generator.
 
 ```bash
-npm create sting@latest my-app
+npm create sting@1.0.0-rc.2 my-app
 cd my-app
 npm install
 npx sting doctor
@@ -31,9 +33,7 @@ npx sting run ios
 npx sting run android
 ```
 
-Release candidates use the `next` npm dist-tag, for example `npm create sting@next my-app`. Until the first public package bootstrap is completed, repository contributors should use the source checkout and CI paths documented in `docs/releasing.md`; local source/tarball dependencies are not the supported public product path.
-
-The one-time npm trusted-publisher bootstrap uses a separate non-product prerelease under the `bootstrap` dist-tag. It is not a product release and does not consume the `1.0.0-rc.1` version; the real RC is reserved for its first OIDC publication under `next`.
+If the generator is missing from npm, download `create-sting-1.0.0-rc.2.tgz` from the matching GitHub release and run `npm exec --package=./create-sting-1.0.0-rc.2.tgz -- create-sting my-app` instead of the first command. The generated app requires the matching SDK and CLI packages. The `bootstrap` versions are only for configuring trusted publishing.
 
 Ordinary generated application builds consume distributable native host artifacts and do **not** require a Sting source checkout or Zig.
 

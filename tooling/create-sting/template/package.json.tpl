@@ -10,14 +10,14 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@stingjs/core": "1.0.0-rc.1",
-    "@stingjs/native": "1.0.0-rc.1",
-    "@stingjs/solid": "1.0.0-rc.1",
-    "solid-js": "2.0.0-rc.1"
+    "@stingjs/core": "1.0.0-rc.2",
+    "@stingjs/native": "1.0.0-rc.2",
+    "@stingjs/solid": "1.0.0-rc.2",
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
-    "@solidjs/vite-plugin": "3.0.0-next.29",
-    "@stingjs/cli": "1.0.0-rc.1",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@stingjs/cli": "1.0.0-rc.2",
     "@types/node": "^22.0.0",
     "typescript": "5.9.2",
     "vite": "8.2.2",

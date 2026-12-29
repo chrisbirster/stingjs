@@ -84,6 +84,21 @@ describe('Sting Solid renderer disposal', () => {
     expect(bridge.removeNode).toHaveBeenCalledWith(host.root.id, rendered.id);
   });
 
+  it('preserves a sibling mounted by a later render in the same container', () => {
+    const host = installNativeBridge(makeBridge());
+    const first = createElement('first');
+    const second = createElement('second');
+    const disposeFirst = render(() => first, host.root);
+    const disposeSecond = render(() => second, host.root);
+
+    disposeFirst();
+    expect(host.root.children).toEqual([second]);
+    expect(second.parent).toBe(host.root);
+
+    disposeSecond();
+    expect(host.root.children).toEqual([]);
+  });
+
   it('does not accumulate stale root nodes across sequential renders', () => {
     const host = installNativeBridge(makeBridge());
 

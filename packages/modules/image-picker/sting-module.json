@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "ImagePicker",
   "package": "@stingjs/image-picker",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "ios": {
     "module": "ImagePickerModule",
     "permissions": []
